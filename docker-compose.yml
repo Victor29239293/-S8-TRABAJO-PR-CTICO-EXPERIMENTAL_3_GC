@@ -1,0 +1,26 @@
+version: '3.8'
+
+services:
+  db:
+    image: postgres:15
+    environment:
+      - POSTGRES_DB=unemi_db
+      - POSTGRES_USER=unemi_user
+      - POSTGRES_PASSWORD=unemi_password
+    ports:
+      - "5432:5432"
+
+  web:
+    build: .
+    command: python manage.py runserver 0.0.0.0:8000
+    volumes:
+      - .:/app
+    ports:
+      - "8000:8000"
+    environment:
+      - DB_HOST=db
+      - DB_NAME=unemi_db
+      - DB_USER=unemi_user
+      - DB_PASSWORD=unemi_password
+    depends_on:
+      - db

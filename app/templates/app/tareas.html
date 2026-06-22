@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>UNEMI - Gestión de Tareas (CRUD)</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+    <div class="container mt-5" style="max-width: 700px;">
+        <h2 class="text-center mb-4 text-primary">📋 CRUD de Gestión de Tareas</h2>
+        
+        <div class="card card-body mb-4 shadow-sm">
+            <form method="POST">
+                {% csrf_token %}
+                <div class="mb-3">
+                    <input type="text" name="titulo" class="form-control" placeholder="Título de la tarea" required>
+                </div>
+                <div class="mb-3">
+                    <textarea name="descripcion" class="form-control" placeholder="Descripción (Opcional)" rows="2"></textarea>
+                </div>
+                <button type="submit" class="btn btn-success w-100">➕ Agregar Tarea</button>
+            </form>
+        </div>
+
+        <div class="list-group shadow-sm">
+            {% for tarea in tareas %}
+                <div class="list-group-item d-flex justify-content-between align-items-center">
+                    <div>
+                        <span class="fw-bold {% if tarea.completada %} text-decoration-line-through text-muted {% endif %}">
+                            {{ tarea.titulo }}
+                        </span>
+                        <p class="mb-0 small text-muted">{{ tarea.descripcion }}</p>
+                    </div>
+                    <div>
+                        <a href="{% url 'alternar_tarea' tarea.pk %}" class="btn btn-sm {% if tarea.completada %} btn-secondary {% else %} btn-warning {% endif %}">
+                            {% if tarea.completada %} Reabrir {% else %} ✅ Completar {% endif %}
+                        </a>
+                        <a href="{% url 'eliminar_tarea' tarea.pk %}" class="btn btn-sm btn-danger">🗑️ Borrar</a>
+                    </div>
+                </div>
+            {% empty %}
+                <div class="text-center p-3 text-muted bg-white border rounded">No hay tareas registradas aún.</div>
+            {% endfor %}
+        </div>
+    </div>
+</body>
+</html>
